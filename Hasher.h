@@ -1,0 +1,30 @@
+#include <cstdlib>
+#include <cinttypes>
+#include "xxhash.h"
+
+using namespace std;
+class Hasher {
+private:
+
+    unsigned long long seed;
+
+public:
+
+    Hasher() {
+        seed = 0;
+    }
+
+    Hasher(unsigned long long seed) : seed(seed){    }
+
+    Hasher(const Hasher & hash){
+        seed = hash.seed;
+    }
+
+    size_t operator() (uint64_t const key) const
+    {
+        unsigned long long const hash = XXH64(&key, 8, seed);
+        return hash;
+    }
+
+};
+
